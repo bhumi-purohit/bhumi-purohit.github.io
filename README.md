@@ -24,3 +24,6 @@ Plain HTML/CSS site, ready for GitHub Pages (no build step).
 ## Search engines
 - `sitemap.xml` lists the pages for Google. If you add or remove a page, update it too.
 - Each page has a `<link rel="canonical">` tag naming its official address. If you move to a custom domain, update these, `sitemap.xml` and `robots.txt`.
+
+## Updating your CV
+Replace `cv/Purohit_CV.pdf` with the new file (keep the same name), then commit and push. The cv links on every page already point to it.
