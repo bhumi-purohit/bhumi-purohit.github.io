@@ -20,3 +20,7 @@ Plain HTML/CSS site, ready for GitHub Pages (no build step).
 - `research.html` — articles, working papers, work in progress
 - `assets/css/style.css` — colors and fonts (`--grey`, `--max` column width)
 - The navigation bar is repeated at the top of each page; update every page if you add or remove one.
+
+## Search engines
+- `sitemap.xml` lists the pages for Google. If you add or remove a page, update it too.
+- Each page has a `<link rel="canonical">` tag naming its official address. If you move to a custom domain, update these, `sitemap.xml` and `robots.txt`.
