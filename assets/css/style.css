@@ -1,0 +1,123 @@
+/* Minimalist academic layout: one narrow column, system font, grey secondary text. */
+:root {
+  --ink: #1b1b1b;
+  --grey: #8a8a8a;
+  --max: 586px;
+  /* color hooks: defaults reproduce the plain black-and-grey look */
+  --accent: var(--ink);   /* name, current menu item, link underlines */
+  --label: var(--grey);   /* section labels */
+  --line: #c4c4c4;        /* resting underline under titles */
+  --bg: #fff;
+  --bar: transparent;     /* thin bar across the top */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  border-top: 4px solid var(--bar);
+  font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Two columns: fixed sidebar (name + vertical menu) and the page content */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 32px 80px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, var(--max));
+  gap: 56px;
+  align-items: start;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { position: sticky; top: 64px; }
+.name { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0; }
+.name a { color: inherit; }
+.name a:hover { text-decoration: none; }
+.role { color: var(--grey); margin: 4px 0 0; line-height: 1.45; }
+nav { margin-top: 32px; }
+nav a { display: block; margin: 0 0 8px; width: fit-content; }
+nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+nav a[aria-current="page"]::before { content: "["; }
+nav a[aria-current="page"]::after { content: "]"; }
+
+/* ---------- Body text ---------- */
+p { margin: 0 0 14px; }
+.content a.inline { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line); }
+.content a.inline:hover { text-decoration-color: var(--accent); color: var(--accent); }
+.bracket::before { content: "["; }
+.bracket::after { content: "]"; }
+
+/* ---------- Sections ---------- */
+h2 {
+  color: var(--label);
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 0 0 22px;
+}
+section + section { margin-top: 48px; }
+
+/* ---------- Paper / book entries ---------- */
+.entry { margin-bottom: 32px; }
+.entry:last-child { margin-bottom: 0; }
+.entry .title { display: block; font-weight: 500; }
+/* titles are only underlined when they link somewhere */
+.entry a.title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.entry a.title:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.entry .meta { display: block; color: var(--grey); }
+
+/* [abstract] [pdf] [podcast]: small italic accent links on one line */
+.entry .links { display: inline; }
+.entry .links a, .entry summary {
+  color: var(--accent);
+  font-style: italic;
+  font-size: 14px;
+  margin-right: 10px;
+}
+.entry .links a:hover, .entry summary:hover { text-decoration: underline; }
+.entry details { display: inline; }
+.entry summary { list-style: none; cursor: pointer; display: inline; }
+.entry summary::-webkit-details-marker { display: none; }
+.entry summary::before { content: "["; }
+.entry summary::after { content: "]"; }
+.entry details[open] { display: block; margin-top: 2px; }
+.entry details p {
+  margin: 10px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  font-size: 14.5px;
+}
+/* hide an [abstract] button until its text has been filled in */
+.entry details.abstract:has(> p:empty) { display: none; }
+
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { margin: 0 0 6px; }
+.grey { color: var(--grey); }
+
+/* ---------- Color schemes ----------
+   Add one of these classes to <body> on every page, e.g. <body class="scheme-terracotta">.
+   No class = plain black and grey. */
+.scheme-navy       { --accent: #041E42; --label: #5b7aa0; --line: #b9c6d6; --bar: #041E42; }
+.scheme-terracotta { --accent: #A4462B; --label: #c0846f; --line: #e3c3b8; --bar: #A4462B; }
+.scheme-forest     { --accent: #2F5D50; --label: #6f978b; --line: #bcd0c9; --bar: #2F5D50; }
+.scheme-plum       { --accent: #6B3E6B; --label: #a07ea0; --line: #d6c3d6; --bar: #6B3E6B; }
+.scheme-paper      { --accent: #8C2F39; --label: #b07a6e; --line: #dcc6bf; --bar: #8C2F39;
+                     --bg: #FBF7F0; --ink: #2a2420; --grey: #8f8579; }
+
+/* ---------- Small screens: stack sidebar above content ---------- */
+@media (max-width: 760px) {
+  .wrap { display: block; padding: 40px 24px 64px; }
+  .sidebar { position: static; margin-bottom: 40px; }
+  nav { margin-top: 20px; }
+  nav a { display: inline-block; margin: 0 16px 6px 0; }
+}
